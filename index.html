@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mainrad: HTML5-Banner-Set von Gökhan Soysal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#E9EDF1;--ink:#14202B;--navy:#12355B;--signal:#FFD23F;--muted:#55636F;--line:#C9D2DA;--ok:#1F7A52}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:Archivo,"Helvetica Neue",Arial,sans-serif;font-size:17px;line-height:1.55;font-stretch:100%}
+a{color:var(--navy);text-underline-offset:3px}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:56px 28px 72px}
+header{max-width:62ch}
+h1{font-size:clamp(40px,7vw,84px);line-height:.92;font-weight:800;font-stretch:62%;letter-spacing:-.01em;color:var(--navy)}
+h1 .w{display:block;line-height:1.12;font-stretch:125%;font-weight:400;font-size:.42em;letter-spacing:0;margin-top:.5em;color:var(--ink)}
+header p{margin-top:22px;color:var(--ink)}
+.stage{margin-top:48px;background:#DCE2E8;border:1px solid var(--line);border-radius:6px;padding:32px 28px 24px}
+.ads{display:flex;gap:28px;align-items:flex-start;flex-wrap:wrap}
+.ads figure{display:flex;flex-direction:column;gap:8px}
+.ads figcaption{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.ads iframe{border:0;display:block;background:var(--navy)}
+.col{display:flex;flex-direction:column;gap:28px}
+.controls{margin-top:26px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:20px}
+button{font:inherit;font-weight:600;font-size:15px;background:var(--navy);color:#fff;border:0;border-radius:4px;padding:10px 18px;cursor:pointer}
+button:hover{background:#0d2846}
+label{font-size:15px;color:var(--muted);display:flex;align-items:center;gap:12px;flex:1;min-width:260px}
+input[type=range]{flex:1;accent-color:var(--navy)}
+output{font-variant-numeric:tabular-nums;font-weight:600;color:var(--ink);min-width:4.5ch;text-align:right}
+h2{font-size:28px;font-weight:700;font-stretch:80%;margin:64px 0 16px;color:var(--navy)}
+.table-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums;min-width:720px}
+th,td{text-align:left;padding:11px 14px 11px 0;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{font-weight:600;color:var(--muted);font-size:13px}
+tbody th{font-weight:600}
+td.ok{color:var(--ok);font-weight:600}
+.note{font-size:14px;color:var(--muted);margin-top:12px;max-width:70ch}
+.decisions{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px 48px;list-style:none}
+.decisions li{border-left:3px solid var(--signal);padding-left:16px;max-width:52ch}
+.decisions b{display:block;font-stretch:90%;margin-bottom:2px}
+footer{margin-top:72px;padding-top:22px;border-top:1px solid var(--line);font-size:15px;color:var(--muted);display:flex;gap:10px 28px;flex-wrap:wrap}
+footer strong{color:var(--ink)}
+@media (max-width:640px){.wrap{padding:36px 18px 56px} .stage{padding:20px 14px} .ads .leader{display:none} .ads{gap:20px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Mainrad<span class="w">Ein HTML5-Banner-Set, gebaut für die Bewerbung als Junior Creative Technologist</span></h1>
+  <p>Drei Standardformate, eine Animation, technisch so abgegeben, wie eine Mediaagentur sie annimmt. Mainrad ist eine erfundene E-Bike-Marke aus Frankfurt und Offenbach. Die Anforderungen an Gewicht, Klick-Tracking und Laufzeit sind echt.</p>
+</header>
+
+<section class="stage" aria-label="Banner-Vorschau">
+  <div class="ads">
+    <div class="col">
+      <figure><iframe src="300x250/index.html" width="300" height="250" title="Banner 300 × 250"></iframe><figcaption>300 × 250</figcaption></figure>
+      <figure class="leader"><iframe src="728x90/index.html" width="728" height="90" title="Banner 728 × 90"></iframe><figcaption>728 × 90</figcaption></figure>
+    </div>
+    <figure><iframe src="160x600/index.html" width="160" height="600" title="Banner 160 × 600"></iframe><figcaption>160 × 600</figcaption></figure>
+  </div>
+  <div class="controls">
+    <button type="button" id="replay">Alle neu abspielen</button>
+    <label for="scrub">Zu einem Zeitpunkt springen <input type="range" id="scrub" min="0" max="6" step="0.05" value="0"> <output id="time" for="scrub">0,0 s</output></label>
+  </div>
+</section>
+
+<h2>Technische Abnahme</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th scope="col">Format</th><th scope="col">Gewicht Banner</th><th scope="col">Mit GSAP lokal</th><th scope="col">Backup-Bild</th><th scope="col">clickTag</th><th scope="col">Loops</th></tr></thead>
+  <tbody>
+<tr><th scope="row">300 × 250 (Medium Rectangle)</th><td>5,9 KB</td><td>76,4 KB</td><td>17,9 KB</td><td class="ok">gesetzt</td><td class="ok">3, dann Endframe</td></tr>
+<tr><th scope="row">160 × 600 (Skyscraper)</th><td>5,9 KB</td><td>76,5 KB</td><td>17,8 KB</td><td class="ok">gesetzt</td><td class="ok">3, dann Endframe</td></tr>
+<tr><th scope="row">728 × 90 (Leaderboard)</th><td>5,9 KB</td><td>76,4 KB</td><td>16,4 KB</td><td class="ok">gesetzt</td><td class="ok">3, dann Endframe</td></tr>
+  </tbody>
+</table>
+</div>
+<p class="note">Übliches Limit beim ersten Laden: 150 KB. GSAP lädt im Live-Betrieb aus der gecachten Bibliothek des Ad-Servers (z. B. Google CM360) und zählt dann nicht zum Gewicht. Laufzeit pro Durchgang rund <span id="dur">6</span> Sekunden, mit drei Durchgängen unter 30 Sekunden.</p>
+
+<h2>Entscheidungen</h2>
+<ul class="decisions">
+  <li><b>Keine Webfonts im Banner</b>Systemschrift statt eingebetteter Fonts. Spart je nach Schnitt 20 bis 60 KB.</li>
+  <li><b>Szene als Inline-SVG</b>Skyline, Fluss und Route sind Vektoren im HTML. Kein Bild muss nachladen, alles bleibt auf jedem Display scharf.</li>
+  <li><b>Eine Zeitleiste für alle Formate</b>Ein GSAP-Timeline-Skript treibt alle drei Größen. Nur das Layout unterscheidet sich, Timing und Text bleiben gleich.</li>
+  <li><b>Klick-Tracking nach Standard</b>Die Variable clickTag wird vom Ad-Server überschrieben. Der ganze Banner ist klickbar und per Tastatur erreichbar.</li>
+  <li><b>Endframe bleibt stehen</b>Nach drei Durchläufen endet die Animation auf Marke, Angebot und Button. Bei „Bewegung reduzieren“ erscheint sofort der Endframe.</li>
+  <li><b>Backup-Bilder automatisch</b>Die statischen Ersatzbilder entstehen per Headless-Chrome direkt aus dem Endframe. Nach jeder Änderung neu erzeugt, nie von Hand.</li>
+</ul>
+
+<footer>
+  <span><strong>Gökhan Soysal</strong>, Design Engineer aus Leverkusen</span>
+  <a href="https://khanexperience.com">khanexperience.com</a>
+  <a href="https://github.com/khanexperience">github.com/khanexperience</a>
+</footer>
+</div>
+<script>
+(function(){
+  var frames=[].slice.call(document.querySelectorAll('.ads iframe'));
+  var scrub=document.getElementById('scrub'), out=document.getElementById('time');
+  function fmt(t){ return t.toFixed(1).replace('.',',')+' s'; }
+  function each(fn){ frames.forEach(function(f){ try{ var w=f.contentWindow; if(w&&w.__tl) fn(w); }catch(e){} }); }
+  frames[0].addEventListener('load',function(){
+    try{ var d=frames[0].contentWindow.__tl.duration(); scrub.max=d.toFixed(2); document.getElementById('dur').textContent=Math.round(d); }catch(e){}
+  });
+  scrub.addEventListener('input',function(){ var t=parseFloat(scrub.value); out.textContent=fmt(t); each(function(w){ w.__seek(t); }); });
+  document.getElementById('replay').addEventListener('click',function(){ scrub.value=0; out.textContent=fmt(0); each(function(w){ w.__replay(); }); });
+})();
+</script>
+</body>
+</html>

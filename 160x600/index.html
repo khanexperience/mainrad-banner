@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="ad.size" content="width=160,height=600">
+<title>Mainrad 160x600</title>
+<script>var clickTag = "https://www.example.com/mainrad?utm_source=display&utm_content=160x600";</script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:160px;height:600px;overflow:hidden;background:#12355B}
+#ad{position:relative;width:160px;height:600px;overflow:hidden;cursor:pointer;background:#12355B;color:#F7F9FB;
+  font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;border:1px solid #0b2742}
+#ad:focus-visible{outline:3px solid #FFD23F;outline-offset:-3px}
+svg{position:absolute;display:block}
+.tower{fill:#1d4a75}
+.river{fill:#3FA7D6;opacity:.35}
+#route{fill:none;stroke:#FFD23F;stroke-width:3;stroke-linecap:round}
+#rider{fill:#F7F9FB;stroke:#12355B;stroke-width:2}
+#jam{fill:#E4572E;opacity:0}
+.txt{position:absolute;font-weight:700;letter-spacing:-.01em;line-height:1.1}
+#logo{position:absolute;font-weight:800;letter-spacing:-.03em;color:#FFD23F}
+#logo span{color:#F7F9FB}
+#offer{position:absolute;font-size:11px;line-height:1.3;color:#cfe3f2}
+#cta{position:absolute;background:#FFD23F;color:#12355B;font-weight:700;border-radius:3px;text-align:center}
+.nojs #t1,.nojs #t2{display:none}
+#t1,#t2{left:14px;right:12px;top:40px;font-size:19px;hyphens:manual}
+#logo{left:14px;top:34px;font-size:26px}
+#t3{left:14px;top:76px;font-size:19px}
+#offer{left:14px;top:124px;right:12px}
+#cta{left:14px;right:14px;bottom:28px;padding:11px 0;font-size:14px}
+</style>
+</head>
+<body>
+<div id="ad" role="link" tabindex="0" aria-label="Mainrad: Erste Fahrt gratis. App laden.">
+  <svg width="160" height="250" viewBox="0 0 300 470" style="top:230px;left:0" aria-hidden="true">
+      <rect class="tower" x="8.0" y="284.0" width="18.0" height="96.0"/>
+      <rect class="tower" x="30.0" y="231.2" width="14.0" height="148.8"/>
+      <rect class="tower" x="48.0" y="264.8" width="22.0" height="115.2"/>
+      <rect class="tower" x="74.0" y="168.8" width="12.0" height="211.2"/>
+      <rect class="tower" x="90.0" y="212.0" width="20.0" height="168.0"/>
+      <rect class="tower" x="114.0" y="130.4" width="16.0" height="249.6"/>
+      <rect class="tower" x="134.0" y="240.8" width="24.0" height="139.2"/>
+      <rect class="tower" x="162.0" y="188.0" width="14.0" height="192.0"/>
+      <rect class="tower" x="180.0" y="269.6" width="20.0" height="110.4"/>
+      <rect class="tower" x="204.0" y="221.6" width="12.0" height="158.4"/>
+      <rect class="tower" x="220.0" y="255.2" width="22.0" height="124.8"/>
+      <rect class="tower" x="246.0" y="202.4" width="16.0" height="177.6"/>
+      <rect class="tower" x="266.0" y="279.2" width="24.0" height="100.8"/>
+      <rect class="river" x="0" y="380" width="300" height="90"/>
+      <rect id="jam" x="110" y="398" width="80" height="10" rx="5"/>
+      <path id="route" style="stroke-width:6" d="M14 450 C 80 452, 90 400, 150 420 S 240 452, 286 410"/>
+      <circle id="rider" r="11" cx="14" cy="450"/>
+    </svg>
+  <p class="txt" id="t1">Friedens&shy;brücke dicht?</p>
+  <p class="txt" id="t2">Mit dem E&#8209;Bike in 12 Minuten quer durch die Stadt.</p>
+  <p id="logo">main<span>rad</span></p>
+  <p class="txt" id="t3">Erste Fahrt gratis.</p>
+  <p id="offer">120 Stationen in Frankfurt und Offenbach.</p>
+  <p id="cta">App laden</p>
+</div>
+<script src="../lib/gsap.min.js"></script>
+<script>
+(function(){
+  var ad=document.getElementById('ad');
+  function go(){ window.open(window.clickTag,'_blank'); }
+  ad.addEventListener('click',go);
+  ad.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();go();} });
+  var route=document.getElementById('route'), rider=document.getElementById('rider');
+  var len=route.getTotalLength();
+  route.style.strokeDasharray=len; route.style.strokeDashoffset=len;
+  var p={prog:0};
+  function place(){ var pt=route.getPointAtLength(p.prog*len); rider.setAttribute('cx',pt.x); rider.setAttribute('cy',pt.y); }
+  place();
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function endState(){
+    gsap.set(['#t1','#t2'],{autoAlpha:0}); gsap.set(['#logo','#offer','#cta','#t3'],{autoAlpha:1,y:0});
+    gsap.set('.tower',{scaleY:1}); route.style.strokeDashoffset=0; p.prog=1; place(); gsap.set([rider,route],{autoAlpha:1});
+  }
+  if(reduce||typeof gsap==='undefined'){ if(typeof gsap!=='undefined'){endState();} else {document.documentElement.className+=' nojs';} return; }
+  var plays=0, MAXPLAYS=3;
+  var tl=gsap.timeline({paused:true,onUpdate:place,onComplete:function(){ plays++; if(plays<MAXPLAYS){ gsap.delayedCall(1.2,function(){tl.restart();}); } else { gsap.to('#cta',{scale:1.06,duration:.18,yoyo:true,repeat:1,transformOrigin:'50% 50%'}); } }});
+  tl.set(['#t2','#t3','#logo','#offer','#cta'],{autoAlpha:0})
+    .set([rider,route],{autoAlpha:0})
+    .set(route,{strokeDashoffset:len})
+    .set(p,{prog:0})
+    .from('.tower',{scaleY:0,transformOrigin:'50% 100%',duration:.5,stagger:.04,ease:'power2.out'})
+    .fromTo('#t1',{autoAlpha:0,y:8},{autoAlpha:1,y:0,duration:.35},'-=.2')
+    .to('#jam',{autoAlpha:1,duration:.2,repeat:3,yoyo:true},'<')
+    .to('#t1',{autoAlpha:0,y:-6,duration:.25},'+=0.9')
+    .fromTo('#t2',{autoAlpha:0,y:8},{autoAlpha:1,y:0,duration:.35})
+    .set([rider,route],{autoAlpha:1},'<')
+    .to(route,{strokeDashoffset:0,duration:1.6,ease:'power1.inOut'},'<')
+    .to(p,{prog:1,duration:1.6,ease:'power1.inOut',onUpdate:place},'<')
+    .to('#t2',{autoAlpha:0,y:-6,duration:.25},'+=0.5')
+    .fromTo(['#logo','#t3','#offer'],{autoAlpha:0,y:8},{autoAlpha:1,y:0,duration:.35,stagger:.12})
+    .fromTo('#cta',{autoAlpha:0,scale:.9},{autoAlpha:1,scale:1,duration:.3,ease:'back.out(2)'},'-=.1');
+  window.__tl=tl;
+  window.__seek=function(t){ tl.pause(t); place(); };
+  window.__replay=function(){ plays=0; tl.restart(); };
+  var m=location.hash.match(/t=([\d.]+)/);
+  if(m){ if(/loop/.test(location.hash)){ tl.progress(1,true); } tl.pause(parseFloat(m[1])); place(); } else { tl.play(); }
+})();
+</script>
+</body>
+</html>
