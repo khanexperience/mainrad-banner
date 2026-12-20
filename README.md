@@ -10,9 +10,7 @@ Arbeitsprobe: animiertes Banner-Set für die fiktive E-Bike-Marke **Mainrad**.
 
 ## Ansehen
 
-Live-Demo: https://khanexperience.github.io/mainrad-banner/
-
-Lokal: `index.html` im Browser öffnen (Übersicht aller Formate).
+Repo herunterladen (Code → Download ZIP), entpacken und `index.html` im Browser öffnen. Dort sind alle drei Formate zu sehen.
 
 ## Struktur
 
